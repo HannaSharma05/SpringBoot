@@ -1,0 +1,94 @@
+Created a Java application using SLS:
+Imported the following JAR files as dependencies:
+
+STEPS: 
+1) Right click the Java application folder
+2) Select Properties
+3) Libraries
+4) Classpath
+4) Add external JAR file
+5) Select the relevant folders 
+6) Apply and then Apply and close.
+
+commons-logging.jar.zip
+spring-beans-4.0.6.RELEASE.jar.zip
+spring-beans-4.0.6.context.jar.zip
+spring-beans-4.0.6.core.jar.zip
+spring-beans-4.0.6.expression.jar.zip
+
+Main Spring application file:
+Demo.java (package com.example.demo)
+package com.example.demo;
+
+import org.springframework.context.ApplicationContext;
+
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class Demo {
+	public static void main(String[] args) {
+		ApplicationContext ac = new ClassPathXmlApplicationContext("applicationContext.xml");
+		Employee e = (Employee) ac.getBean("emp");
+		
+		System.out.println("Employee id is" + e.getEmpid());
+		System.out.println("Employee name is" + e.getName());
+		System.out.println("Employee salary is" + e.getSalary());
+	}
+}
+
+2nd file:
+Employee.java (same package)
+package com.example.demo;
+
+public class Employee {
+	private int empid;
+	private String name;
+	private double salary;
+	
+	public Employee() {
+		
+	}
+
+	public int getEmpid() {
+		return empid;
+	}
+
+	public void setEmpid(int empid) {
+		this.empid = empid;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public double getSalary() {
+		return salary;
+	}
+
+	public void setSalary(double salary) {
+		this.salary = salary;
+	}
+	
+}
+
+3rd file: 
+It is the xml file that contains Spring  dependencies.  XML files (like applicationContext.xml) are used to configure beans, dependencies, and application context.
+
+applicationContext.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="emp" class="com.example.demo.Employee">
+		<property name="empid" value="101" />
+		<property name="name" value="Ravi" />
+		<property name="salary" value="1000.00" />
+	</bean>	
+</beans>
+
+
+
